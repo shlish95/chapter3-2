@@ -27,11 +27,12 @@ dependencyManagement {
 	imports {
 		mavenBom("org.springframework.boot:spring-boot-dependencies:3.4.1")
 		mavenBom("org.springframework.cloud:spring-cloud-dependencies:2024.0.0")
-		mavenBom("org.testcontainers:testcontainers-bom:1.20.2")
 	}
 }
 
 dependencies {
+	testImplementation(platform("org.testcontainers:testcontainers-bom:1.21.3"))
+
 	// Spring
 	implementation("org.springframework.boot:spring-boot-starter-actuator")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
@@ -43,15 +44,20 @@ dependencies {
 
 	//redis
 	implementation("org.springframework.boot:spring-boot-starter-data-redis")
+	implementation("org.redisson:redisson-spring-boot-starter:3.27.2")
+	implementation("org.springframework.boot:spring-boot-starter-aop")
 	implementation("org.redisson:redisson:3.27.2")
 
     // Test
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
 	testImplementation("org.springframework.boot:spring-boot-testcontainers")
-	testImplementation("org.testcontainers:testcontainers")
-	testImplementation("org.testcontainers:junit-jupiter")
-	testImplementation("org.testcontainers:mysql")
+	testImplementation("org.testcontainers:testcontainers:1.20.2")
+	testImplementation("org.testcontainers:junit-jupiter:1.20.2")
+	testImplementation("com.redis:testcontainers-redis:2.2.4")
+	testImplementation("org.testcontainers:mysql:1.20.2")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
+
 
 	//lombok
 	compileOnly("org.projectlombok:lombok:1.18.30")

@@ -9,6 +9,7 @@ import com.project.infrastructure.persistence.reservationLookup.SpringDataConcer
 import com.project.infrastructure.persistence.reservationSeat.SpringDataReservationSeatRepository;
 import com.project.infrastructure.persistence.seat.SpringDataSeatRepository;
 import kr.hhplus.be.server.ServerApplication;
+import kr.hhplus.be.test.ContainersConfig;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -33,7 +34,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest(classes = ServerApplication.class)
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
-class SeatHoldControllerTest {
+class SeatHoldControllerTest extends ContainersConfig {
 
     @Autowired
     MockMvc mockMvc;
@@ -44,22 +45,21 @@ class SeatHoldControllerTest {
     SpringDataConcertRepository concertRepo;
     @Autowired
     SpringDataSeatRepository seatRepo;
-    @Autowired
-    SpringDataReservationRepository reservationRepo;
-    @Autowired
-    SpringDataReservationSeatRepository reservationSeatRepo;
 
-    Long concertId;
+    Long userId;
+    int seatNum;
     LocalDate date;
+    Long concertId;
 
     @BeforeEach
     void setUp() {
-        reservationSeatRepo.deleteAll();
-        reservationRepo.deleteAll();
         seatRepo.deleteAll();
         concertRepo.deleteAll();
 
         date = LocalDate.of(2025, 1, 2);
+        seatNum = 10;
+        userId = 101L;
+
         Concert concert = concertRepo.save(new Concert("testConcert", date, 1L));
         concertId = concert.getConcertId();
         seatRepo.save(new Seat(concertId, 1, BigDecimal.valueOf(10_000)));
@@ -72,8 +72,6 @@ class SeatHoldControllerTest {
         //given
         Long userId = 100L;
         int seatNum = 1;
-        Long seatId = seatRepo.findByConcertIdAndSeatNum(concertId, seatNum)
-                .orElseThrow().getSeatId();
 
         String body = objectMapper.writeValueAsString(Map.of(
                 "userId", userId,

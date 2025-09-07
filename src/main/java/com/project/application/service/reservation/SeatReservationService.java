@@ -10,7 +10,9 @@ public class SeatReservationService {
 
     private final ReservationRepository reservationRepo;
 
-    public boolean isSeatHeldOrReserved(Long seatId) {
-        return reservationRepo.existsActiveReservationBySeatId(seatId);
-    }
+//    public boolean isSeatHeldOrReserved(Long seatId) {
+//        return reservationRepo.existsActiveReservationBySeatId(seatId);
+//    }
+
+
 }

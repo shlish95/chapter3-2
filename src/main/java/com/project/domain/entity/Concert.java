@@ -22,7 +22,6 @@ public class Concert {
         this.venueId = venueId;
     }
 
-
     public Long getConcertId() {
         return concertId;
     }

@@ -29,18 +29,9 @@ public interface SpringDataReservationRepository extends JpaRepository<Reservati
         SELECT CASE WHEN COUNT(r) > 0 THEN TRUE ELSE FALSE END
         FROM Reservation r
         JOIN ReservationSeat rs ON r.reservationId = rs.id.reservationId
-        WHERE rs.id.seatId = :seatId AND r.status IN :statusList
-    """)
-    boolean existsReservationForSeat(@Param("seatId") Long seatId,
-                                     @Param("statusList") List<ReservationStatus> statusList);
-
-    @Query("""
-        SELECT CASE WHEN COUNT(r) > 0 THEN TRUE ELSE FALSE END 
-        FROM Reservation r
-        JOIN ReservationSeat rs ON r.reservationId = rs.id.reservationId
         WHERE rs.id.seatId = :seatId
-            AND (r.status = 'CONFIRMED'
-                OR (r.status = 'HOLD' AND r.expiresAt > :now))
+            AND (r.status = com.project.domain.enums.ReservationStatus.CONFIRMED
+                OR (r.status = com.project.domain.enums.ReservationStatus.HOLD AND r.expiresAt > :now))
     """)
     boolean existsActiveReservationBySeatId(@Param("seatId") Long seatId,
                                             @Param("now") LocalDateTime now);

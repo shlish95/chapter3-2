@@ -27,18 +27,12 @@ public class JpaReservationRepository implements ReservationRepository {
     }
 
     @Override
-    public void updateStatus(Long reservationId, String status) {
-        repo.updateStatus(reservationId, status);
-    }
-
-    @Override
-    public boolean existsActiveReservationBySeatId(Long seatId) {
-        return repo.existsActiveReservationBySeatId(seatId, LocalDateTime.now());
-    }
-
-    @Override
     public void expireHoldReservationsBefore(LocalDateTime now) {
         repo.expireHoldReservationBefore(now);
     }
 
+    @Override
+    public boolean existsActiveReservationBySeatId(Long seatId, LocalDateTime now) {
+        return repo.existsActiveReservationBySeatId(seatId, now);
+    }
 }
